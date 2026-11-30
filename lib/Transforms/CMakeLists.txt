@@ -1,6 +1,7 @@
 add_mlir_library(MLIRpincTransforms
   pincRedMulE.cpp
   pincMathApprox.cpp
+  pincStaticAlloc.cpp
 
   ADDITIONAL_HEADER_DIRS
   ${PROJECT_SOURCE_DIR}/include/pinc

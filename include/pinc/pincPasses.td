@@ -39,4 +39,15 @@ def PincMathApprox: Pass<"pinc-math-approx", "::mlir::ModuleOp"> {
   ];
 }
 
+def PincStaticAlloc: Pass<"pinc-static-alloc", "::mlir::ModuleOp"> {
+  let summary = "Convert dynamic memory allocations to static allocations";
+  let description = [{
+    Replaces static-shape `memref.alloc`s with module-level private `memref.global`s and removes matching deallocations
+}];
+
+  let dependentDialects = [
+    "mlir::memref::MemRefDialect"
+  ];
+}
+
 #endif // PINC_PASS
